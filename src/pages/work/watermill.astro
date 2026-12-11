@@ -1,0 +1,385 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Figure from "../../components/Figure.astro";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+
+const A = "/assets/watermill";
+const shot = (name: string, alt: string, height = 1328) => ({ src: `${A}/${name}.webp`, alt, width: 780, height });
+const PROTOTYPE = "https://claude.ai/artifact/Meo4pykuSVLpyg5XqLUitn";
+---
+
+<CaseStudy
+  eyebrow="Website redesign · Self-initiated concept · Dec 2026"
+  title="A phone-first redesign for a bookshop, café and gallery in an old mill"
+  outcome="An unsolicited concept for The Watermill in Aberfeldy, Scotland: the same logo, photos and words, reorganised so a visitor on a phone sees today's hours, the way there and the three things the place is, before anything else."
+  role="Audit, UX, UI, prototype (solo)"
+  timeline="4 days"
+  tools={["Figma", "HTML/CSS/JS prototype", "Python (logo tracing)", "Playwright (screenshots)"]}
+  liveUrl={PROTOTYPE}
+  liveLabel="Prototype"
+>
+  <p class="note">
+    <strong>A self-initiated concept.</strong> I am not affiliated with The Watermill and
+    nobody asked me to do this. The current website is theirs; everything shown here as
+    "concept" is my proposal. All photos, the logo and the facts about the business come
+    from their public website.
+  </p>
+
+  <h2>Problem &amp; constraints</h2>
+  <p>
+    The Watermill is a bookshop, café and art gallery in a three-storey former oatmeal mill
+    in Aberfeldy, Highland Perthshire, with a sister homeware shop, Homer, across the street.
+    It is the kind of place people look up on a phone while they are already in town: is it
+    open, can I get a table, how do I get there.
+  </p>
+  <p>
+    I wanted a real redesign to show, with a real "before", so I picked a small business I
+    liked whose website was holding it back. The rules I set myself:
+    keep their identity, use only what is on their public site, invent nothing about the
+    business, and design for the phone first.
+  </p>
+
+  <h2>The audit</h2>
+  <p>
+    I captured every page of the current site at phone size, scroll by scroll, and wrote down
+    what stops a visitor from calling, visiting or buying. Ten findings; these were the ones
+    that shaped the redesign:
+  </p>
+  <ul>
+    <li>
+      <strong>Two different sets of opening hours on the same page.</strong> The top bar says
+      10am–5.30pm every day; the body says 9am–5pm on weekdays and 10am–5pm at the weekend.
+    </li>
+    <li>
+      <strong>The first phone screen is a logo and a five-line heading.</strong> No hours, no
+      call or directions action, and the cookie bar covers the bottom of every screen until
+      dismissed.
+    </li>
+    <li>
+      <strong>Two menus.</strong> A burger opens the pages; a second ⋮ button opens a panel
+      with only email, phone and Facebook.
+    </li>
+    <li>
+      <strong>One long page.</strong> The mobile home page is about 4,300&nbsp;px of mostly
+      centred text. The bookshop has its own block; the café, gallery and Homer live in
+      paragraphs.
+    </li>
+    <li>
+      <strong>The best proof is buried in a paragraph:</strong> opened by Michael Palin in
+      2005, UK Independent Bookshop of the Year 2009, the New Yorker's 75 greatest bookstores,
+      National Geographic's top UK bookshop cafés.
+    </li>
+    <li>
+      <strong>Selling is spread over three sites</strong> (books on Bookshop.org, gift vouchers
+      on Homer's shop), and the jump to another site is not announced.
+    </li>
+  </ul>
+
+  <BeforeAfter
+    before={[shot("before-home-mobile", "The current site on a phone: a slider photo with the logo, then 'The Aberfeldy Watermill Bookshop, Gallery, & Cafe' in five lines of capitals, the start of the opening hours, and a cookie bar across the bottom.", 1688)]}
+    after={[shot("after-home-mobile", "The concept on a phone: a navy navigation band cut like the logo, a photo of the mill, one line saying what the place is, 'Open today 9am–5pm' with a Directions button, and the books and coffee strips.", 1688)]}
+    caption="The first screen on a phone. Before: name and heading. Concept: what it is, whether it's open, the way there, and the first doors."
+  />
+
+  <h2>Structure</h2>
+  <p>
+    The home page became a short front door. Three main pages, books, coffee and gallery,
+    match the words on the shop's own hanging sign; About and Visit sit behind them. Every
+    long paragraph on today's home page was mapped to the page it belongs to (the café text
+    to Coffee, the ownership history to About), so nothing was lost, just moved.
+  </p>
+  <p>
+    Homer stays its own brand. It has its own name, shop and phone number, so it appears as
+    "our sister shop, across the street" next to the online bookshop link rather than as a
+    fourth card.
+  </p>
+
+  <figure class="length">
+    <div class="length-pair">
+      <div>
+        <span class="label">Before · about 4,300 px</span>
+        <img src={`${A}/before-home-full-mobile.webp`} alt="The whole current home page on a phone, shrunk: a long column of centred text with one photo block near the middle." width="260" height="2846" loading="lazy" />
+      </div>
+      <div>
+        <span class="label">Concept · about 2,400 px</span>
+        <img src={`${A}/after-home-full-mobile.webp`} alt="The whole concept home page on a phone at the same scale: navigation, photo, hours, three section strips, shop links, the bookshop band, a short About section and the footer." width="260" height="1606" loading="lazy" />
+      </div>
+    </div>
+    <figcaption>Both home pages at the same scale, footer included.</figcaption>
+  </figure>
+
+  <h2>Identity: keep it, clean it</h2>
+  <p>
+    The logo is good and already on the building, so I kept it. The site only has it as a
+    160&nbsp;px PNG, so I traced it to a vector. The lettering turned out to be Impact, which
+    let me redraw the small "the" that the trace had smudged. The palette comes from the
+    hanging sign outside: the logo's navy, the red of "books · coffee · gallery", and a paper
+    cream instead of white.
+  </p>
+  <p>
+    Type is three faces with one job each: Anton (a web font close to Impact, which many
+    phones don't have) for labels, Source Serif 4 for reading, Inter for the interface. The navigation
+    band and the cards borrow the logo's hand-cut, slightly wavy edges instead of straight
+    rules.
+  </p>
+
+  <Figure
+    src={`${A}/identity.webp`}
+    alt="Left, the site's 160 pixel logo enlarged and pixelated; next to it the traced vector version. Right, four colour swatches: Mill navy #263D89, Sign red #B8322F, a lighter sign red #F4A194 for use on navy, and Paper #F6F1E7. Below, type samples in Anton, Source Serif 4 and Inter."
+    caption="The logo, traced from the only file on the site, and the palette taken from the hanging sign."
+  />
+
+  <h2>Key decisions</h2>
+
+  <div class="decision">
+    <h3>1 — Today's hours and Directions on the first screen</h3>
+    <p>
+      The question a phone visitor asks first is "is it open". One line, "Open today
+      9am–5pm", sits under a one-sentence description, with Directions as a proper button on
+      the same row. The café's reservation number moved into the coffee card and into the
+      navigation as a call icon.
+    </p>
+    <p>
+      Because the site gives two sets of hours, the concept shows one and I flag the conflict
+      here instead of guessing which is right. A real build would read the hours from one
+      place the owners keep up to date.
+    </p>
+    <p class="rejected">
+      <strong>Rejected:</strong> a bordered box around the hours and the button. Grouping by
+      position, status left and button right, read as one unit without another box.
+    </p>
+  </div>
+
+  <div class="decision">
+    <h3>2 — Three doors, labelled like the sign</h3>
+    <p>
+      Books, coffee and gallery are three full-width strips: the word in the logo's typeface
+      and the sign's red on a paper label, a short fact from the site ("Terrace seating · dogs
+      welcome"), and the place's own photo behind it. The whole strip is the tap target.
+    </p>
+    <p class="rejected">
+      <strong>Rejected:</strong> three copies of the logo as cards (too busy), large photo
+      cards (too heavy for the first screen), and a set of icons drawn in the logo's
+      style. The icons were nice to make and added nothing.
+    </p>
+  </div>
+
+  <div class="decision">
+    <h3>3 — One navigation bar that thins as you scroll</h3>
+    <p>
+      The big navigation band carries the logo and, on the three main pages, the page's name
+      in large type. Scrolling down, it does not swap for a second, smaller bar: the same
+      shape thins. I drew a big and a compact version of the band in Figma with the same
+      779 points, and the prototype interpolates between them point by point, tied to the
+      scroll position rather than a timer. The page title shrinks with it and the burger and
+      call icons move into one row.
+    </p>
+    <p class="rejected">
+      <strong>Rejected:</strong> a compact bar fading in on top of the big one. It looked
+      like two navigations for a moment, which is the problem the old site already had.
+    </p>
+  </div>
+
+  <div class="phones phones--one">
+    <figure>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset={`${A}/navbar-morph-static.webp`} />
+        <img src={`${A}/navbar-morph.webp`} alt="Animation: as the home page scrolls, the tall navy navigation band with the mill logo thins into a compact bar, the burger and phone icons move from a column into a row, and the page scrolls underneath." width="390" height="460" loading="lazy" />
+      </picture>
+      <figcaption>Recorded from the prototype at phone size.</figcaption>
+    </figure>
+  </div>
+
+  <div class="decision">
+    <h3>4 — One menu, as a drawer that fits any phone</h3>
+    <p>
+      The two old menus became one right-hand drawer in the navy of the band: the pages, the
+      shop's own one-line description, the two outside shops marked with ↗ so the jump is
+      expected, today's hours with Directions, address, phone and social links. The page
+      behind stays visible, dimmed and blurred, so you know where you are.
+    </p>
+    <p>
+      The first version was a fixed 844&nbsp;px design and did not fit shorter phones. It is
+      now sized in container-height units with limits, so row height and type scale with
+      the screen, and the description drops out below 600&nbsp;px. I checked it without
+      scrolling at 553, 640, 664 and 844&nbsp;px tall.
+    </p>
+    <p class="rejected">
+      <strong>Rejected:</strong> a full-screen menu. It covered the whole page for a
+      handful of links.
+    </p>
+  </div>
+
+  <BeforeAfter
+    before={[
+      shot("before-menu-burger-mobile", "Current site, burger menu open: a navy panel sliding in from the right with seven page links and a short description."),
+      shot("before-menu-kebab-mobile", "Current site, the second menu behind the three-dot button: email, phone and a Facebook icon."),
+    ]}
+    after={[shot("after-menu-mobile", "Concept menu: a navy drawer with a wavy left edge over the blurred page, links Home, books, coffee, gallery, About us, Visit us, the shop description, Books online and Homer links with outward arrows, Open today with Directions, address, phone and social icons.")]}
+    beforeLabel="Before · two menus"
+    afterLabel="Concept · one drawer"
+  />
+
+  <div class="phones phones--two">
+    <figure>
+      <img src={`${A}/after-menu-short-mobile.webp`} alt="The concept menu on a 553 pixel tall screen: the same links and details, tighter, without the description." width="780" height="1106" loading="lazy" />
+      <figcaption>553&nbsp;px tall: tighter rows, no description.</figcaption>
+    </figure>
+    <figure>
+      <img src={`${A}/after-menu-tall-mobile.webp`} alt="The concept menu on an 844 pixel tall screen with roomier rows and the description." width="780" height="1688" loading="lazy" />
+      <figcaption>844&nbsp;px tall: the full drawer.</figcaption>
+    </figure>
+  </div>
+
+  <div class="decision">
+    <h3>5 — Keep the best part of the old desktop site</h3>
+    <p>
+      The old desktop home page has a photo band behind "We are proud to be an independent
+      bookshop!" with a parallax scroll. It was the one moment of atmosphere on the site, and
+      it was missing on phones. The concept keeps it on the home page, with the awards in a
+      single line underneath and a link to the shop's story.
+    </p>
+    <p>
+      The photo moves at a fraction of the scroll speed with a transform, not
+      <code>background-attachment: fixed</code>, which iOS ignores; it stays still for
+      anyone who has reduced motion turned on.
+    </p>
+  </div>
+
+  <div class="phones phones--one">
+    <figure>
+      <img src={`${A}/after-band-mobile.webp`} alt="Concept home page scrolled down: the Online shop and Homer links, then a dark photo of the bookshop interior with 'Bookshop — We are proud to be an independent bookshop! Our story', then the awards line." width="780" height="1688" loading="lazy" />
+      <figcaption>The bookshop band, with the awards that used to sit in a paragraph.</figcaption>
+    </figure>
+  </div>
+
+  <div class="decision">
+    <h3>6 — The pages tell what the home page used to</h3>
+    <p>
+      Each inner page opens with its photo and a short, readable section instead of centred
+      capitals. The café page has the reservation call as a button. The About page carries
+      the history in short sections, and the mill's own cross-section drawing, which today
+      sits small in the middle of a long page, gets room under the part of the story it
+      illustrates. Only books, coffee and gallery get their own name in the navigation band;
+      every other page uses the home band, so the three main doors stay special.
+    </p>
+  </div>
+
+  <BeforeAfter
+    before={[shot("before-cafe-mobile", "Current café page: a coffee cup photo with a 'coffee' logo, the heading 'Our Cafe is the Hub of The Watermill' and a paragraph with the reservations number in the text.")]}
+    after={[shot("after-coffee-mobile", "Concept coffee page: the navigation band with 'coffee' in large type, a terrace photo, 'The hub of the Watermill', a short paragraph and a Café reservations button.")]}
+    caption="The café page. The phone number becomes a button."
+  />
+
+  <BeforeAfter
+    before={[shot("before-about-mobile", "Current About page: 'What a journey it has been', the mill cross-section drawing small in a column, then a photo of old machinery.")]}
+    after={[shot("after-about-mobile", "Concept About page under the compact navigation: the 'Rain, rats and grain sacks' section and the mill cross-section drawing at full width with a caption.")]}
+    caption="The mill's cross-section drawing, kept and given room on About."
+  />
+
+  <h2>Process</h2>
+  <p>
+    Four days from picking the business to a working prototype: audit and before screenshots
+    on day one, a paper wireframe and a structure on day two, then Figma: the audit board,
+    every current page at phone size, the extracted logo, the navigation components with a
+    variant per section, the home page and the four inner pages. Most of the design moved in
+    small steps (a border on, then off; icons drawn, then dropped), each one checked on a
+    phone-sized frame.
+  </p>
+  <p>
+    The prototype is honest about what it is. The page bodies are exports of the Figma
+    frames; the navigation band, the menu drawer and the bookshop band are real HTML, CSS and
+    SVG, because those were the parts whose behaviour I needed to show and Figma could not
+    play them properly.
+  </p>
+
+  <h3>Try it</h3>
+  <p>
+    The prototype opens full screen on a phone and in a phone frame on a desktop. Scroll the
+    home page, tap a strip, open the menu.{" "}
+    <a href={PROTOTYPE} target="_blank" rel="noopener">Open the prototype</a>.
+  </p>
+
+  <h2>What's not done</h2>
+  <p>
+    This is a concept, so there is no launch and no result to report. It is designed phone
+    first; there is a desktop home page in Figma but the case study does not show it because
+    it is not finished. Events and gift vouchers pages are not designed. The opening hours,
+    the gallery's location (the site describes it in three different ways) and anything
+    seasonal would need the owners before any of this could go live.
+  </p>
+</CaseStudy>
+
+<style>
+  .note {
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+
+  /* Full-length comparison: both pages at the same scale */
+  .length { margin-block: var(--space-12); }
+  .length-pair {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+  .length-pair > div { display: flex; flex-direction: column; gap: var(--space-3); }
+  .length img {
+    display: block;
+    width: 130px;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .length .label {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    max-width: 130px;
+  }
+  .length figcaption, .phones figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* Phone screenshots, one or two up */
+  .phones {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-8);
+  }
+  .phones--two { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; align-items: start; }
+  .phones--one { grid-template-columns: minmax(0, 390px); justify-content: center; }
+  .phones figure { margin: 0; }
+  .phones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  @media (max-width: 40rem) {
+    .phones--two { grid-template-columns: 1fr; }
+    .phones figure { max-width: 390px; margin-inline: auto; }
+    .length-pair { gap: var(--space-6); }
+  }
+
+  code {
+    font-size: 0.9em;
+    padding: 0 0.3em;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+</style>

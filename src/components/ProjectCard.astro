@@ -6,8 +6,10 @@ interface Props {
   thumbSrc?: string;
   thumbAlt?: string;
   dialogId: string;
+  /** Small label above the title, e.g. "Self-initiated redesign" for unsolicited concept work */
+  tag?: string;
 }
-const { title, description, meta, thumbSrc, thumbAlt = "", dialogId } = Astro.props;
+const { title, description, meta, thumbSrc, thumbAlt = "", dialogId, tag } = Astro.props;
 ---
 
 <article class="card">
@@ -20,6 +22,7 @@ const { title, description, meta, thumbSrc, thumbAlt = "", dialogId } = Astro.pr
       )
     }
     <span class="body">
+      {tag && <span class="tag">{tag}</span>}
       <span class="title">{title}</span>
       <span class="desc">{description}</span>
       {meta && <span class="meta">{meta}</span>}
@@ -71,6 +74,15 @@ const { title, description, meta, thumbSrc, thumbAlt = "", dialogId } = Astro.pr
     flex-direction: column;
     gap: var(--space-2);
     padding: var(--space-6);
+  }
+  .tag {
+    align-self: flex-start;
+    padding: 0.1rem 0.5rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
   }
   .title {
     font-size: var(--step-1);

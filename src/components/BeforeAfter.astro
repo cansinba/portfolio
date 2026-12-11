@@ -1,0 +1,93 @@
+---
+/**
+ * Before / after pair for redesign case studies.
+ * Each side holds one or more phone screenshots; the side label sits above its group.
+ * Side by side from 40rem up, stacked below that (phone screenshots are unreadable at half of 375 px).
+ */
+interface Shot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+interface Props {
+  before: Shot[];
+  after: Shot[];
+  beforeLabel?: string;
+  afterLabel?: string;
+  caption?: string;
+}
+const { before, after, beforeLabel = "Before", afterLabel = "Concept", caption } = Astro.props;
+const cols = `${before.length}fr ${after.length}fr`;
+---
+
+<figure class="ba" style={`--cols: ${cols}`}>
+  <div class="sides">
+    <div class="side">
+      <span class="label">{beforeLabel}</span>
+      <div class="shots" style={`--n: ${before.length}`}>
+        {before.map((s) => <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" />)}
+      </div>
+    </div>
+    <div class="side">
+      <span class="label label--after">{afterLabel}</span>
+      <div class="shots" style={`--n: ${after.length}`}>
+        {after.map((s) => <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" />)}
+      </div>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .ba {
+    margin-block: var(--space-12);
+    width: min(100%, 60rem);
+    margin-inline: calc((var(--measure) - min(100%, 60rem)) / 2);
+  }
+  .sides {
+    display: grid;
+    grid-template-columns: var(--cols);
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .side { min-width: 0; }
+  .label {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .label--after { color: var(--text); }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 48rem) {
+    .ba { width: 100%; margin-inline: 0; }
+  }
+  @media (max-width: 40rem) {
+    .sides { grid-template-columns: 1fr; gap: var(--space-6); }
+    .shots { grid-template-columns: 1fr; }
+    .shots img { max-width: 390px; margin-inline: auto; }
+  }
+</style>
